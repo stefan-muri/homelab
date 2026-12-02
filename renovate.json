@@ -88,8 +88,8 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Regex managers have no digest to pin.",
-      "matchManagers": ["custom.regex"],
+      "description": "Regex managers have no digest to pin, and the pre-commit manager cannot turn a tag into a commit hash.",
+      "matchManagers": ["custom.regex", "pre-commit"],
       "pinDigests": false
     },
     {
