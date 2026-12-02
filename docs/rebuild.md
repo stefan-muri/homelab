@@ -168,6 +168,14 @@ While the node is out, etcd runs on two of three members. Avoid the backup windo
 
 8. Check that the node is Ready, that etcd lists three members with none a learner, and that `kubectl -n longhorn-system get nodes.longhorn.io` shows the node as schedulable.
 
+   On the Proxmox host, check that the new VM is still excluded from vzdump. If not, restore the backup job configuration (murisato, `playbooks/backup.yml`).
+
+   ```sh
+   grep -c -- '--exclude 141,241,341' /etc/pve/vzdump.cron
+   ```
+
+   The command must print `3`.
+
 9. Move workloads back. The node comes back empty, and neither Kubernetes nor Longhorn moves pods or replicas to it by themselves. Cordon the other two nodes, restart the workloads that are not pinned to a node one at a time, then uncordon:
 
    ```sh
