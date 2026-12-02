@@ -22,6 +22,9 @@ resource "proxmox_virtual_environment_vm" "k3s" {
 
   reboot_after_update = false
 
+  # Purging also removes the VM from the vzdump exclusion list.
+  purge_on_destroy = false
+
   cpu {
     cores = 4
     type  = "host"
