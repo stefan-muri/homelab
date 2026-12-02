@@ -2,12 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Europe/Vienna",
-  "schedule": ["before 7am on monday"],
-  "automergeSchedule": ["after 6pm and before 10pm on monday"],
+  "automergeSchedule": ["* 7-21 * * *"],
   "platformAutomerge": false,
   "pinDigests": true,
   "labels": ["updates"],
   "prConcurrentLimit": 10,
+  "registryAliases": {
+    "lscr.io": "ghcr.io"
+  },
   "kubernetes": {
     "managerFilePatterns": ["/^kubernetes/.+\\.ya?ml$/"]
   },
@@ -73,6 +75,13 @@
       "automerge": false
     },
     {
+      "description": "Nextcloud and integrac have other users: no restarts without review.",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchFileNames": ["kubernetes/nextcloud/**", "kubernetes/integrac/**"],
+      "groupName": "platform updates",
+      "automerge": false
+    },
+    {
       "description": "A PostgreSQL major upgrade takes every database cluster offline and needs its own plan.",
       "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
       "matchUpdateTypes": ["major"],
@@ -84,8 +93,13 @@
       "pinDigests": false
     },
     {
-      "matchPackageNames": ["/^lscr\\.io/linuxserver//"],
+      "matchPackageNames": ["/^(lscr|ghcr)\\.io/linuxserver//"],
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?(?:_v[\\d.]+)?(?<compatibility>(?:ubu\\d+)?)(?:-r\\d+)?-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "Sonarr's build numbers started again at 1 in November 2026. Three-digit ones are older.",
+      "matchPackageNames": ["/^(lscr|ghcr)\\.io/linuxserver/sonarr$/"],
+      "allowedVersions": "!/-ls[1-9]\\d\\d$/"
     },
     {
       "description": "pure-ftpd tags carry the Debian release: trixie-1.0.50.",
@@ -101,7 +115,7 @@
     {
       "description": "kobser is built from its own repository. Its newest build goes live without review.",
       "matchPackageNames": ["ghcr.io/kobsermusic/kobser"],
-      "schedule": ["at any time"],
+      "automergeSchedule": ["at any time"],
       "automerge": true,
       "automergeType": "branch",
       "ignoreTests": true
