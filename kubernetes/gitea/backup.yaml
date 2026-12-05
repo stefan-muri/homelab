@@ -40,7 +40,7 @@ spec:
     spec:
       containers:
         - name: pgdump
-          image: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
+          image: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:84dec7a9ef8f378ce785742f66dd5659ebcae8674c062298e74d8d3672dfebab
           command: ["sleep", "infinity"]
           env:
             - name: PGHOST

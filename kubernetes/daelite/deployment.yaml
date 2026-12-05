@@ -23,7 +23,7 @@ spec:
               app: daelite
       containers:
         - name: nginx
-          image: nginxinc/nginx-unprivileged:1.31.7-alpine3.24
+          image: nginxinc/nginx-unprivileged:1.31.7-alpine3.24@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
           ports:
             - name: http
               containerPort: 8080
@@ -59,7 +59,7 @@ spec:
             - name: nginx-tmp
               mountPath: /tmp
         - name: git-sync
-          image: registry.k8s.io/git-sync/git-sync:v4.8.0
+          image: registry.k8s.io/git-sync/git-sync:v4.8.0@sha256:a20644562fba94773e594885cb001aadb5a3172175f13ac1215e5b2033c9200e
           args:
             - --repo=git@github.com:stefan-muri/daelite.git
             - --root=/git/repo

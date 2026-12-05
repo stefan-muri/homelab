@@ -43,7 +43,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: navidrome
-          image: keinos/sqlite3:3.54.1
+          image: keinos/sqlite3:3.54.1@sha256:b577e65892c6468d94b390097eda4488e05253470c161bdea68a05abb961fa17
           args: ["sleep", "infinity"]
           volumeMounts:
             - name: data
@@ -67,7 +67,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: kobser
-          image: keinos/sqlite3:3.54.1
+          image: keinos/sqlite3:3.54.1@sha256:b577e65892c6468d94b390097eda4488e05253470c161bdea68a05abb961fa17
           args: ["sleep", "infinity"]
           volumeMounts:
             - name: data
