@@ -22,9 +22,9 @@ env:
   # renovate: datasource=github-releases depName=gitleaks/gitleaks
   GITLEAKS_VERSION: v8.30.1
   # renovate: datasource=github-releases depName=opentofu/opentofu extractVersion=^v(?<version>.+)$
-  TOFU_VERSION: 1.13.10
+  TOFU_VERSION: 1.13.11
   # renovate: datasource=npm depName=renovate
-  RENOVATE_VERSION: 45.1.0
+  RENOVATE_VERSION: 45.15.3
 
 jobs:
   lint:
@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - run: npx --yes --package "renovate@${RENOVATE_VERSION}" -- renovate-config-validator --strict
