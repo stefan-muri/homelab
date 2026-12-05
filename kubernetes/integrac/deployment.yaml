@@ -26,7 +26,7 @@ spec:
           tolerationSeconds: 30
       initContainers:
         - name: valkey
-          image: valkey/valkey:9.1.3-alpine
+          image: valkey/valkey:9.1.3-alpine@sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b
           restartPolicy: Always
           args: ["--bind", "127.0.0.1", "--save", "", "--appendonly", "no"]
           startupProbe:
@@ -42,7 +42,7 @@ spec:
               memory: 128Mi
       containers:
         - name: nextcloud
-          image: nextcloud:35.0.3-apache
+          image: nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
           env:
             - name: TZ
               value: Europe/Vienna
@@ -88,7 +88,7 @@ spec:
               mountPath: /var/www/html/config/k8s.config.php
               subPath: k8s.config.php
         - name: cron
-          image: nextcloud:35.0.3-apache
+          image: nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
           command: ["/cron.sh"]
           env:
             - name: TZ
