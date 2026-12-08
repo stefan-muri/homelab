@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: k3s-tojo
       initContainers:
         - name: valkey
-          image: valkey/valkey:9.1.3-alpine
+          image: valkey/valkey:9.2.1-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66
           restartPolicy: Always
           args: ["--bind", "127.0.0.1", "--save", "", "--appendonly", "no"]
           startupProbe:
@@ -35,7 +35,7 @@ spec:
               memory: 128Mi
       containers:
         - name: immich-server
-          image: ghcr.io/immich-app/immich-server:v3.4.1
+          image: ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd
           env:
             - name: TZ
               value: Europe/Vienna
