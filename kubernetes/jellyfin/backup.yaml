@@ -43,7 +43,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: sqlite
-          image: keinos/sqlite3:3.54.1
+          image: keinos/sqlite3:3.55.0@sha256:d43a113cf47d312885130512fdee0cea29bb47b80fe499c43ac4f9279d685018
           args: ["sleep", "infinity"]
           volumeMounts:
             - name: config

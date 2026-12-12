@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: kavita
-          image: lscr.io/linuxserver/kavita:v0.9.1.4-ls132
+          image: lscr.io/linuxserver/kavita:v0.9.1.4-ls135@sha256:34a50695f81be014ef905d54e16087cc27de270caf447d5be4e330e1394d9356
           env:
             - name: PUID
               value: "1000"

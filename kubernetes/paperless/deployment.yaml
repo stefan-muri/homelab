@@ -26,7 +26,7 @@ spec:
           tolerationSeconds: 30
       initContainers:
         - name: broker
-          image: valkey/valkey:9.1.3-alpine
+          image: valkey/valkey:9.2.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
           restartPolicy: Always
           args: ["--bind", "127.0.0.1", "--save", "", "--appendonly", "no"]
           startupProbe:
@@ -42,7 +42,7 @@ spec:
               memory: 128Mi
       containers:
         - name: paperless
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.4.2
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0
           env:
             - name: PAPERLESS_REDIS
               value: redis://localhost:6379
