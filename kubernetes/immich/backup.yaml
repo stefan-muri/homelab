@@ -37,7 +37,7 @@ spec:
     spec:
       containers:
         - name: pgdump
-          image: ghcr.io/tensorchord/cloudnative-vectorchord:17.5-0.4.3
+          image: ghcr.io/tensorchord/cloudnative-vectorchord:17.5-0.4.3@sha256:acebb38ca309938bc05ce268b019c98aa718cb554dd54e4443654d9d00a0d498
           command: ["sleep", "infinity"]
           env:
             - name: PGHOST
