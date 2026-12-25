@@ -43,7 +43,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: prowlarr
-          image: keinos/sqlite3:3.54.1
+          image: keinos/sqlite3:3.54.1@sha256:7a27ea1dab16aa5d8e67a7ed5e173f8d292e2306b421fbfc83c9712fa209b78c
           args: ["sleep", "infinity"]
           volumeMounts:
             - name: config
@@ -67,7 +67,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: radarr
-          image: keinos/sqlite3:3.54.1
+          image: keinos/sqlite3:3.54.1@sha256:7a27ea1dab16aa5d8e67a7ed5e173f8d292e2306b421fbfc83c9712fa209b78c
           args: ["sleep", "infinity"]
           volumeMounts:
             - name: config
@@ -91,7 +91,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: sonarr
-          image: keinos/sqlite3:3.54.1
+          image: keinos/sqlite3:3.54.1@sha256:7a27ea1dab16aa5d8e67a7ed5e173f8d292e2306b421fbfc83c9712fa209b78c
           args: ["sleep", "infinity"]
           volumeMounts:
             - name: config
@@ -115,7 +115,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: seerr
-          image: keinos/sqlite3:3.54.1
+          image: keinos/sqlite3:3.54.1@sha256:7a27ea1dab16aa5d8e67a7ed5e173f8d292e2306b421fbfc83c9712fa209b78c
           args: ["sleep", "infinity"]
           volumeMounts:
             - name: config
