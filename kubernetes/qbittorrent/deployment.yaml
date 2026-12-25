@@ -60,7 +60,7 @@ spec:
               mountPath: /dev/net/tun
       containers:
         - name: qbittorrent
-          image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls484
+          image: lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls496@sha256:9bcd82a33cb07a1e22b132f3cc68bb3ac999442da8bed17728d5cf1f4b3eb5af
           env:
             - name: PUID
               value: "1000"
@@ -98,7 +98,7 @@ spec:
               mountPath: /downloads
         # Only the tunnel lets traffic out, so a missing ping means the VPN is down.
         - name: heartbeat
-          image: curlimages/curl:8.23.0
+          image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
           command: ["/bin/sh", "-c"]
           args:
             - |
