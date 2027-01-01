@@ -15,7 +15,7 @@ spec:
       serviceAccountName: glance
       containers:
         - name: glance
-          image: glanceapp/glance:v0.8.8
+          image: glanceapp/glance:v0.8.9@sha256:fc61df09f3fcd996df2a860687af6103556bcf88477c9b6a58b2754ef295a24a
           env:
             - name: TZ
               value: Europe/Vienna
