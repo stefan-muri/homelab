@@ -18,7 +18,7 @@ spec:
         kubernetes.io/hostname: k3s-tojo
       containers:
         - name: prowlarr
-          image: lscr.io/linuxserver/prowlarr:3.1.0.5799-ls170
+          image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls175@sha256:1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae
           env:
             - name: PUID
               value: "1000"
